@@ -40,7 +40,7 @@ In order to run the bot through Heroku, first ensure that the bot is connected t
 ## Working with the Heroku PostgreSQL database
 Working directly with the PostgreSQL database can be done through the PostgreSQL command line interface `psql`.
 
-Setup:
+### Installation:
 
 1. [Install PostgreSQL on your system](https://www.postgresql.org/download/) (details differ depending on OS) and ensure you can access the `psql` program through a terminal.
 2. Set up the heroku command line tool:
@@ -52,6 +52,30 @@ You should now be able to connect to the Heroku PostgreSQL database through the 
 
 Ensure that your PostgreSQL version matches the version (PG version) displayed when you enter `heroku pg:info`. (This may or may not be an issue.)  
 If you are using Windows, be sure to add PostgreSQL to your PATH environment variable: `C:\Program Files\PostgreSQL\<VERSION>\bin`
+
+### Database setup:
+
+If you used the PostgreSQL installer, you should have a program called pgAdmin4. If not, download it [here](https://www.pgadmin.org/download/).
+
+1. Login to Heroku and select your app. Navigate to `Resources` and select Heroku Postgres. Go to Settings and click View Credentials.
+2. Launch pgAdmin4. Right click on `Servers` and then click `Create > Server`.
+3. Under the `general` tab, choose any name you want.
+4. Under the `connection` tab:
+   From your Heroku credentials:
+   1. Copy and paste the **Host** credential into pgAdmin's **Host name/address** field.
+   2. Copy and paste port into pgAdmin's port.
+   3. Copy and paste the **Database** credential into pgAdmin's **Maintenance database** field. (This is NOT your database's name!)
+   4. Copy and paste the **User** credential into pgAdmin's **Username** field.
+   5. Copy and paste the **Password** credential into pgAdmin's **Password** field. For sanity's sake, tick the "save password" box.
+   6. **DO NOT PRESS SAVE YET.**
+5. Go to the `SSL` tab in pgAdmin. Under **SSL Mode**, select **Require**.
+6. Go to the `Advanced` tab. Inside the **DB Restriction** field, enter your Heroku **Database** credential. (This is the same string you entered into **Maintenance Database**.) DO NOT SKIP THIS STEP.
+7. _Now_ you can press save.
+8. Inside your newly created server, open up the `Databases > Schemas > Public` drop down lists. Right click on `Tables` and select the `Query Tool`.
+9. Inside the query tool, click on `Query Editor.` Copy and paste the contents of [this SQL file](https://github.com/CSC510-Group-25/ClassMateBot/blob/main/init.sql) into the editor and then click on the execute button (looks like a play button).
+10. Right click on `Tables` and select `refresh`.
+
+Congratulations! You now have your tables set up.
 
 ## Running Tests
 This bot is tested using pytest and [dpytest](https://dpytest.readthedocs.io/en/latest/index.html). To run tests on the ClassMate Bot, run `pytest` in the root directory.
