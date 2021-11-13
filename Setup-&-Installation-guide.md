@@ -33,9 +33,7 @@ To set up and run the ClassMate Bot:
     * NOTE:  When using the OAuth2 URL Generator, make sure you check the box which gives your bot Administrative permissions
 9. You should now be able to input commands and get responses from the bot as appropriate.
 
-## Running the bot through Heroku
-
-In order to run the bot through Heroku, first ensure that the bot is connected to, and deployed from, your GitHub repo. In the Heroku web UI for your app, navigate to `Deploy > GitHub` and connect the app to your ClassMateBot fork. After the app is deployed, navigate to `Resources` and click the pencil icon, flip the switch to on, and click confirm, within the `worker` dyno.
+## Heroku
 
 ## Working with the Heroku PostgreSQL database
 Working directly with the PostgreSQL database can be done through the PostgreSQL command line interface `psql`.
@@ -76,6 +74,16 @@ If you used the PostgreSQL installer, you should have a program called pgAdmin4.
 10. Right click on `Tables` and select `refresh`.
 
 Congratulations! You now have your tables set up.
+
+## Running the bot through Heroku
+
+In order to run the bot through Heroku, first ensure that the bot is connected to, and deployed from, your GitHub repo. In the Heroku web UI for your app, navigate to `Deploy > GitHub` and connect the app to your ClassMateBot fork. After the app is deployed, navigate to `Resources` and click the pencil icon, flip the switch to on, and click confirm, within the `worker` dyno.
+
+Be sure you add your bot token to your Heroku config vars!
+
+Go to `Settings > Reveal Config Vars` and add TOKEN as you did for your .env file.
+
+If you run out of dyno hours, it's still possible to run the bot. From the project root directory, run `python3 bot` (or `python bot.py` on Windows)
 
 ## Running Tests
 This bot is tested using pytest and [dpytest](https://dpytest.readthedocs.io/en/latest/index.html). To run tests on the ClassMate Bot, run `pytest` in the root directory.
