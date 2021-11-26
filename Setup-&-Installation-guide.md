@@ -111,6 +111,8 @@ If you run out of dyno hours, it's still possible to run the bot. From the proje
 ## Running Tests
 This bot is tested using pytest and [dpytest](https://dpytest.readthedocs.io/en/latest/index.html). To run tests on the ClassMate Bot, run `pytest` in the root directory.
 
+dpytest examples can be found at the developer's repository: [https://github.com/CraftSpider/dpytest/tree/master/tests](https://github.com/CraftSpider/dpytest/tree/master/tests)
+
 ## Repository Workflows
 
 ### Configuration files
