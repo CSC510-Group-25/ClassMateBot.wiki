@@ -2,6 +2,8 @@
 
 This page is intended to show the various tools, hooks, and services we used for this project.
 
+We also have Dependabot active.
+
 ## Webhooks
 
 Heroku  
@@ -24,7 +26,8 @@ Codecov
 
 Pylint   
 Pytest  
-Build 
+Build  
+CodeQL
 
 
 ### Screenshots
