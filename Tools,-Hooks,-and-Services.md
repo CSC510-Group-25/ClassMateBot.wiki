@@ -31,3 +31,9 @@ CodeQL
 
 
 ### Screenshots
+
+![](https://github.com/CSC510-Group-25/ClassMateBot/blob/group25-project3-rubrics/data/proj3media/apps.png?raw=true)
+
+![](https://github.com/CSC510-Group-25/ClassMateBot/blob/group25-project3-rubrics/data/proj3media/integrations.png?raw=true)
+
+![](https://github.com/CSC510-Group-25/ClassMateBot/blob/group25-project3-rubrics/data/proj3media/hooks.png?raw=true)
